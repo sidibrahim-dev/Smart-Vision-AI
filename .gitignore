@@ -1,0 +1,35 @@
+# Installed libraries
+node_modules/
+.venv/
+venv/
+myenv/
+__pycache__/
+
+# Built files
+dist/
+release/
+public/vendor/
+
+# Secrets and private data: never commit these
+.env
+.env.*
+!.env.example
+.cert/
+*.pem
+*.pfx
+*.p12
+*.key
+data/
+backup*/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+
+# Temporary files
+logs/
+*.log
+*.tmp
+~$*
+.DS_Store
+Thumbs.db

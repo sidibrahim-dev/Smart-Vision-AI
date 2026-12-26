@@ -1,0 +1,8 @@
+face-mesh
+Source:   https://github.com/ATemova/face-mesh (commit db75911c18eb593bcd674d4166b8947b1348b6b3)
+Author:   Anastasija Temova (as named in the project's pyproject.toml)
+Licence:  MIT, full text in face-mesh-MIT.txt. Its copyright line reads "Copyright (c) 2026", without a name, and is kept unchanged.
+
+Used in Smart Vision AI, translated from Python to TypeScript and modified:
+  src/lib/eye.ts      eye aspect ratio, horizontal gaze ratio, 1-Euro landmark smoothing, head pose angles, quality checks
+  src/lib/tracker.ts  face brightness and left/right light imbalance (readLight)

@@ -1,0 +1,286 @@
+{
+ "fr/welcome": {
+  "hash": "7d9c33f41984",
+  "seconds": 16.6,
+  "heard": 100
+ },
+ "ar/welcome": {
+  "hash": "5b3d721b2d90",
+  "seconds": 19,
+  "heard": 100
+ },
+ "ar/takeOff": {
+  "hash": "7b9f2dd12ee6",
+  "seconds": 5.9,
+  "heard": 100
+ },
+ "fr/takeOff": {
+  "hash": "f1f209ddaa71",
+  "seconds": 5,
+  "heard": 100
+ },
+ "ar/up": {
+  "hash": "1b7ebb48f09c",
+  "seconds": 18.6,
+  "model": "gemini-3.8-flash-tts",
+  "heard": 100
+ },
+ "ar/down": {
+  "hash": "eb2b038df85c",
+  "seconds": 3.7,
+  "model": "gemini-3.8-flash-tts",
+  "heard": 100
+ },
+ "ar/right": {
+  "hash": "cd0b8147d836",
+  "seconds": 1.7,
+  "model": "gemini-3.8-flash-tts",
+  "heard": 100
+ },
+ "ar/left": {
+  "hash": "bba2ac40adc2",
+  "seconds": 1.6,
+  "model": "gemini-3.8-flash-tts",
+  "heard": 100
+ },
+ "ar/follow": {
+  "hash": "1938b2bf34a5",
+  "seconds": 6.9,
+  "model": "gemini-3.8-flash-tts",
+  "heard": 100
+ },
+ "ar/blink": {
+  "hash": "869022e4c756",
+  "seconds": 2.5,
+  "model": "gemini-3.8-flash-tts",
+  "heard": 100
+ },
+ "ar/good": {
+  "hash": "bb7cb4c8e840",
+  "seconds": 2.1,
+  "model": "gemini-3.8-flash-tts",
+  "heard": 100
+ },
+ "ar/next": {
+  "hash": "7b356d1257c2",
+  "seconds": 2.2,
+  "model": "gemini-3.8-flash-tts",
+  "heard": 100
+ },
+ "ar/hNoFace": {
+  "hash": "aa2f20f48598",
+  "seconds": 3,
+  "model": "gemini-3.8-flash-tts",
+  "heard": 100
+ },
+ "ar/hFar": {
+  "hash": "0205bfd9347f",
+  "seconds": 1.8,
+  "model": "gemini-3.8-flash-tts",
+  "heard": 100
+ },
+ "ar/hPose": {
+  "hash": "cd0e40f6d47f",
+  "seconds": 2.5,
+  "model": "gemini-3.8-flash-tts",
+  "heard": 100
+ },
+ "ar/hDark": {
+  "hash": "f664180b09a3",
+  "seconds": 3.3,
+  "model": "gemini-3.8-flash-tts",
+  "heard": 100
+ },
+ "ar/hHeadStill": {
+  "hash": "8cc9b869a082",
+  "seconds": 3.2,
+  "model": "gemini-3.8-flash-tts",
+  "heard": 100
+ },
+ "ar/hWrongEye": {
+  "hash": "6947a3750956",
+  "model": "gemini-3.8-flash-lite-tts",
+  "seconds": 22,
+  "heard": 100
+ },
+ "ar/hBothClosed": {
+  "hash": "af9ec514a68b",
+  "model": "gemini-3.1-flash-tts-preview",
+  "seconds": 6.5,
+  "heard": 88
+ },
+ "ar/hNotSeen": {
+  "hash": "4b50e0b96c2e",
+  "seconds": 8.7,
+  "model": "gemini-3.8-flash-tts",
+  "heard": 100
+ },
+ "ar/retryOrSkip": {
+  "hash": "20d7d42a7d2b",
+  "seconds": 19.9,
+  "model": "gemini-3.8-flash-tts",
+  "heard": 100
+ },
+ "ar/skipped": {
+  "hash": "3ccef16e0141",
+  "seconds": 4.4,
+  "model": "gemini-3.8-flash-tts",
+  "heard": 100
+ },
+ "ar/center": {
+  "hash": "3a3420c017d8",
+  "seconds": 3.7,
+  "model": "gemini-3.8-flash-tts",
+  "heard": 100
+ },
+ "ar/closeRight": {
+  "hash": "9af95dc12016",
+  "seconds": 3.1,
+  "model": "gemini-3.8-flash-tts",
+  "heard": 100
+ },
+ "ar/closeLeft": {
+  "hash": "504583f042b3",
+  "seconds": 4,
+  "model": "gemini-3.8-flash-tts",
+  "heard": 100
+ },
+ "fr/hFar": {
+  "hash": "6a35b52991fd",
+  "model": "gemini-3.8-flash-lite-tts",
+  "seconds": 15.6,
+  "heard": 100
+ },
+ "fr/hPose": {
+  "hash": "aac9fa39724c",
+  "model": "gemini-3.8-flash-lite-tts",
+  "seconds": 2.6,
+  "heard": 100
+ },
+ "fr/hDark": {
+  "hash": "b639daa336e1",
+  "model": "gemini-3.8-flash-lite-tts",
+  "seconds": 4,
+  "heard": 100
+ },
+ "fr/hHeadStill": {
+  "hash": "4dbc8feaf838",
+  "model": "gemini-3.8-flash-lite-tts",
+  "seconds": 3.2,
+  "heard": 100
+ },
+ "fr/hWrongEye": {
+  "hash": "0fbec6825b9d",
+  "model": "gemini-3.8-flash-lite-tts",
+  "seconds": 2.6,
+  "heard": 100
+ },
+ "fr/hBothClosed": {
+  "hash": "5cb50fae5c0f",
+  "model": "gemini-3.8-flash-lite-tts",
+  "seconds": 3.3,
+  "heard": 100
+ },
+ "fr/hNotSeen": {
+  "hash": "799c4b7722b1",
+  "model": "gemini-3.8-flash-lite-tts",
+  "seconds": 2.7,
+  "heard": 100
+ },
+ "fr/retryOrSkip": {
+  "hash": "712c8b634a1a",
+  "model": "gemini-3.8-flash-lite-tts",
+  "seconds": 3.8,
+  "heard": 100
+ },
+ "ar/alternate": {
+  "hash": "cf793697436a",
+  "model": "gemini-3.1-flash-tts-preview",
+  "seconds": 9.2,
+  "heard": 100
+ },
+ "fr/center": {
+  "hash": "58523a2988ce",
+  "model": "gemini-3.1-flash-tts-preview",
+  "seconds": 3.9,
+  "heard": 100
+ },
+ "fr/closeRight": {
+  "hash": "0f700a7970ed",
+  "model": "gemini-3.1-flash-tts-preview",
+  "seconds": 3.1,
+  "heard": 100
+ },
+ "fr/closeLeft": {
+  "hash": "6bcdacf9e302",
+  "model": "gemini-3.1-flash-tts-preview",
+  "seconds": 5,
+  "heard": 91
+ },
+ "fr/alternate": {
+  "hash": "184d490c36dd",
+  "model": "gemini-3.1-flash-tts-preview",
+  "seconds": 8.1,
+  "heard": 100
+ },
+ "fr/up": {
+  "hash": "544dd9f7ba13",
+  "model": "gemini-3.1-flash-tts-preview",
+  "seconds": 3.2,
+  "heard": 88
+ },
+ "fr/down": {
+  "hash": "c37780d7a4cd",
+  "model": "gemini-3.1-flash-tts-preview",
+  "seconds": 3.4,
+  "heard": 100
+ },
+ "fr/right": {
+  "hash": "379d8390ce0b",
+  "model": "gemini-3.1-flash-tts-preview",
+  "seconds": 1.9,
+  "heard": 100
+ },
+ "fr/left": {
+  "hash": "316352bcb99f",
+  "model": "gemini-3.1-flash-tts-preview",
+  "seconds": 1.9,
+  "heard": 100
+ },
+ "fr/follow": {
+  "hash": "fce90e229b60",
+  "model": "gemini-3.1-flash-tts-preview",
+  "seconds": 6.1,
+  "heard": 100
+ },
+ "fr/blink": {
+  "hash": "2dbf93eb5378",
+  "model": "gemini-3.1-flash-tts-preview",
+  "seconds": 2.7,
+  "heard": 100
+ },
+ "fr/good": {
+  "hash": "dac56f1ee694",
+  "model": "gemini-3.1-flash-tts-preview",
+  "seconds": 1.6,
+  "heard": 100
+ },
+ "fr/next": {
+  "hash": "9d98d1763c73",
+  "model": "gemini-3.1-flash-tts-preview",
+  "seconds": 2,
+  "heard": 100
+ },
+ "fr/hNoFace": {
+  "hash": "fe6494b6cad4",
+  "model": "gemini-3.1-flash-tts-preview",
+  "seconds": 4.3,
+  "heard": 100
+ },
+ "fr/skipped": {
+  "hash": "20c20d2095c8",
+  "model": "gemini-3.1-flash-tts-preview",
+  "seconds": 3.6,
+  "heard": 100
+ }
+}

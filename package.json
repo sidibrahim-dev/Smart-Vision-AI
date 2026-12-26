@@ -1,0 +1,52 @@
+{
+  "name": "smart-vision-ai",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "assets": "node scripts/assets.mjs",
+    "licenses": "node scripts/licenses.mjs",
+    "dev": "vite",
+    "dev:panel": "npm run dev --prefix admin",
+    "server": "node server/index.ts",
+    "build": "npm run assets && tsc --noEmit && vite build && node scripts/compress.mjs",
+    "build:all": "npm run build && npm run build --prefix admin",
+    "start": "node server/index.ts",
+    "stop": "node scripts/stop.mjs",
+    "pack": "node scripts/pack.mjs",
+    "test": "vitest run",
+    "e2e": "node tests/e2e.mjs",
+    "security": "node tests/security.mjs && node tests/admin.mjs && node tests/accounts.mjs && node tests/host.mjs && node tests/buttons.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/alexandria": "^5.3.1",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "@hono/node-server": "^2.2.0",
+    "@mediapipe/tasks-vision": "^1.5.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/fra": "^1.0.0",
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "acme-client": "^5.4.0",
+    "hono": "^5.0.5",
+    "lucide-react": "^1.96.0",
+    "nodemailer": "^11.3.1",
+    "playwright-core": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "selfsigned": "^5.5.0",
+    "tailwindcss": "^4.3.5",
+    "tesseract.js": "^7.0.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

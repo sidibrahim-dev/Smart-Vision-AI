@@ -1,0 +1,12 @@
+Fovea
+Source:   https://github.com/Wega-Labs/fovea (commit 791e08141fb25b890a6548140ae1ba23a5662581)
+Author:   Wega Labs (as named in the project's pyproject.toml)
+Licence:  Apache License 2.0, full text in fovea-Apache-2.0.txt.
+          The original repository has no NOTICE file and no separate copyright line.
+
+Statement of changes (Apache-2.0, section 4b):
+  The BlinkDetector class of src/fovea/webcam/temporal.py was rewritten from Python to TypeScript in
+  src/lib/eye.ts and modified by the Smart Vision AI project: adaptive threshold per person, only closures
+  of 40-600 ms are counted, unfinished closures are dropped when tracking is lost, blinks-per-minute counter.
+
+"Fovea" and "Wega Labs" are named only to state the origin of this code. They do not endorse this project.

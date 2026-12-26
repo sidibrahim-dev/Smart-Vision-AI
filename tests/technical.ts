@@ -1,0 +1,2 @@
+/** Words that a visitor must never read: suppliers, libraries, server details and developer language. */
+export const TECHNICAL = /gemini|google|deepmind|mediapipe|ollama|tesseract|typescript|\breact\b|tailwind|\bhono\b|github|open.?source|\bapi\b|fallback|debug|readme|localhost|\bserveur|modèle de suivi|clé d'IA|pixels?\b|\bpx\b|\bMo\b|\bMIT\b|apache|undefined|\bnull\b|\bNaN\b|جيميناي|جوجل|غوغل|خادم|نموذج|مفتاح الذكاء|ميغابايت|بكسل|مفتوحة المصدر|خوارزم/i;

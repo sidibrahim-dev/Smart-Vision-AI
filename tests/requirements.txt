@@ -1,0 +1,2 @@
+# Only for tests/make_fixtures.py, which draws the sample pictures. The site itself does not use Python.
+Pillow>=11

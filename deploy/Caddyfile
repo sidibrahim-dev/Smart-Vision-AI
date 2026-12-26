@@ -1,0 +1,9 @@
+# The https server in front of the site. It gets and renews the certificate by itself (Let's Encrypt, free).
+# install.sh puts the name of the site in the place of SITE_NAME.
+SITE_NAME {
+	request_body {
+		max_size 15MB
+	}
+	header -Server
+	reverse_proxy 127.0.0.1:5180
+}

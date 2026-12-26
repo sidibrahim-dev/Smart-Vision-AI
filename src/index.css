@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/alexandria/wght.css';
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/500.css';
+@import '@fontsource/ibm-plex-sans-arabic/600.css';
+
+@theme {
+  --color-navy: #0e1b33;
+  --color-navy-2: #1a2b4c;
+  --color-ink: #1d2940;
+  --color-muted: #5a677d;
+  --color-line: #dfe4ec;
+  --color-mist: #f5f7fa;
+  --color-gold: #c9a961;
+  --color-gold-ink: #7d6128;
+  --color-glow: #39ff9c;
+  --font-sans: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-display: 'Alexandria Variable', 'IBM Plex Sans Arabic', sans-serif;
+}
+@utility btn { @apply inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-lg font-medium transition-colors disabled:opacity-45; }
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white text-ink font-sans antialiased; line-height: 1.7; }
+  h1, h2, h3 { @apply font-display text-navy; line-height: 1.35; }
+  h1 { @apply text-3xl md:text-4xl font-semibold; }
+  h2 { @apply text-xl md:text-2xl font-semibold; }
+  button, a, label { touch-action: manipulation; }
+  button:not(:disabled) { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-gold-ink); outline-offset: 3px; border-radius: 6px; }
+}
+@layer components {
+  .btn-main { @apply btn bg-navy text-white hover:bg-navy-2; }
+  .btn-line { @apply btn border border-line bg-white text-navy hover:border-navy; }
+  .link { @apply text-gold-ink underline underline-offset-4 decoration-gold/50 hover:decoration-gold-ink; }
+  .field { @apply w-full min-h-11 rounded-md border border-line bg-white px-2 text-center tabular-nums focus:border-navy focus:outline-none focus:ring-2 focus:ring-gold/40; }
+  .notice { @apply border-s-2 border-gold ps-4 text-sm text-muted; }
+}
+:root[data-exam] .menu { display: none; }
+.page { animation: page .35s ease-out; }
+@keyframes page { from { opacity: 0; transform: translateY(8px); } }
+/* The eye opens once, then the ring of the iris turns into place. */
+.mark { overflow: visible; }
+.mark path { transform-box: view-box; transform-origin: 33px 33px; animation: open-eye .7s cubic-bezier(.2,.8,.2,1); }
+.mark path:nth-child(4) { animation: turn-ring 1s .55s cubic-bezier(.2,.8,.2,1) backwards; }
+@keyframes open-eye { from { transform: scaleY(.15); } }
+@keyframes turn-ring { from { transform: rotate(-150deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }

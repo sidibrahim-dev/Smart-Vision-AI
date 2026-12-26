@@ -1,0 +1,8 @@
+* text=auto
+*.bat text eol=crlf
+*.task binary
+*.jpg binary
+# Licence texts are kept byte for byte.
+docs/licenses/** -text
+public/licenses/** -text
+deploy/** text eol=lf

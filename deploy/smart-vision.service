@@ -1,0 +1,31 @@
+[Unit]
+Description=Smart Vision AI
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=smartvision
+WorkingDirectory=/opt/smart-vision
+EnvironmentFile=/etc/smart-vision/env
+Environment=NODE_ENV=production DATA_DIR=/var/lib/smart-vision
+ExecStart=/opt/node/bin/node --disable-warning=ExperimentalWarning server/index.ts
+Restart=always
+RestartSec=5
+# Nothing but its own data folder can be written, and other users of the computer see none of it.
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+ReadWritePaths=/var/lib/smart-vision
+MemoryMax=1500M
+
+[Install]
+WantedBy=multi-user.target
