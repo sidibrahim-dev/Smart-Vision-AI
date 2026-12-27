@@ -15,9 +15,10 @@ const Assistant = lazy(() => import('./pages/Assistant'));
 
 /** `hosted`: on a public address. `days`: after how long everything is deleted by itself (0: never). */
 export interface Site { ai: boolean; accounts: boolean; hosted: boolean; days: number }
-const NONE: Site = { ai: false, accounts: false, hosted: false, days: 0 };
+/** No answer is not a "no": the form stays usable, and the server decides when it is sent. */
+const NONE: Site = { ai: false, accounts: true, hosted: false, days: 0 };
 let status: Promise<Site> | undefined;
-const ask = () => (status ??= fetch('/api/status').then((r) => r.json()).then((j) => ({ ai: !!j.ai, accounts: !!j.accounts, hosted: !!j.hosted, days: Number(j.days) || 0 })).catch(() => NONE));
+const ask = () => (status ??= fetch('/api/status', { cache: 'no-store' }).then((r) => { if (!r.ok) throw r.status; return r.json(); }).then((j) => ({ ai: !!j.ai, accounts: !!j.accounts, hosted: !!j.hosted, days: Number(j.days) || 0 })).catch(() => { status = undefined; return NONE; })); // asked again by the next page
 /** null until the server has answered. */
 export function useAi() {
   const [on, set] = useState<boolean | null>(null);
@@ -52,13 +53,13 @@ export function App() {
     <div className="min-h-dvh flex flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">{t.nav.skip}</a>
       <header className="print:hidden border-b border-line bg-white">
-        <div className="mx-auto max-w-6xl h-16 px-4 flex items-center gap-6">
+        <div className="mx-auto max-w-6xl h-16 px-4 flex items-center gap-1 min-[420px]:gap-6">
           <Link to="/" className="shrink-0 flex"><Logo /></Link>
           <nav className="menu hidden lg:flex flex-1 justify-center gap-6 text-[15px]">
             {([['/', t.nav.home], ...links] as const).map(([to, label]) => <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `py-5 border-b-2 -mb-px transition-colors ${isActive ? 'border-gold text-navy font-medium' : 'border-transparent text-muted hover:text-navy'}`}>{label}</NavLink>)}
           </nav>
           <NavLink to="/account" className="menu ms-auto lg:ms-0 min-h-11 min-w-11 justify-center inline-flex items-center gap-1.5 text-sm font-medium text-navy hover:text-gold-ink" data-testid="account"><UserRound className="size-5 text-gold-ink" aria-hidden /><span className="max-sm:sr-only">{t.account.mine}</span></NavLink>
-          <button onClick={toggle} lang={lang === 'ar' ? 'fr' : 'ar'} className="-ms-3 [[data-exam]_&]:ms-auto min-h-11 px-3 text-sm font-medium text-gold-ink hover:text-navy">{t.nav.switchLang}</button>
+          <button onClick={toggle} lang={lang === 'ar' ? 'fr' : 'ar'} className="min-[420px]:-ms-3 [[data-exam]_&]:ms-auto min-h-11 max-[359px]:px-1 px-3 text-sm font-medium text-gold-ink hover:text-navy">{t.nav.switchLang}</button>
         </div>
       </header>
       <main id="main" className="flex-1 w-full">

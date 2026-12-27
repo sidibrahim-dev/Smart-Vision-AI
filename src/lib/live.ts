@@ -1,19 +1,20 @@
 /** Live camera, face tracking and drawing, shared by the free scanner and the guided check. Everything stays in the browser. */
+import { insideApp } from './inapp';
 import { EAR_LEFT, EAR_RIGHT, IRIS_LEFT, IRIS_RIGHT, LandmarkSmoother, eyeAspectRatio, headPose, quality, type Light, type Pt, type QualityReason } from './eye';
 
-export type CameraError = 'denied' | 'none' | 'busy' | 'insecure' | 'model' | 'left';
+export type CameraError = 'denied' | 'none' | 'busy' | 'insecure' | 'model' | 'left' | 'app';
 export type Lid = 'open' | 'closed' | 'unclear';
 export interface Frame { now: number; raw: Pt[]; reasons: QualityReason[]; pose: { pitch: number; yaw: number } | null; earL: number; earR: number; score: (name: string) => number; od: Lid; os: Lid }
 const GLOW = '#39ff9c';
 
 /** `sharp`: ask for full HD, so that the photos of the eyes hold more detail; cameras that cannot do it give what they have. */
 export async function openCamera(face: 'user' | 'environment', sharp = false): Promise<MediaStream> {
-  if (!navigator.mediaDevices?.getUserMedia) throw 'insecure' satisfies CameraError;
+  if (!navigator.mediaDevices?.getUserMedia) throw (insideApp() ? 'app' : 'insecure') satisfies CameraError;
   try {
     return await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: face, width: { ideal: sharp ? 1920 : 1280 }, height: { ideal: sharp ? 1080 : 720 }, frameRate: { ideal: 30 } } });
   } catch (e) {
     const n = (e as DOMException).name;
-    throw (n === 'NotAllowedError' ? 'denied' : n === 'NotReadableError' || n === 'AbortError' ? 'busy' : 'none') satisfies CameraError;
+    throw (n === 'NotAllowedError' ? (insideApp() ? 'app' : 'denied') : n === 'NotReadableError' || n === 'AbortError' ? 'busy' : 'none') satisfies CameraError;
   }
 }
 

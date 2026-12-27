@@ -17,7 +17,7 @@ import type { Records } from './records.ts';
 
 const COOKIE = 'sv_user', HOUR = 36e5;
 /** New accounts in one hour, so that nobody on the Wi-Fi can fill the list. */
-const MAX = { visitor: 20, all: PUBLIC ? 500 : 100 };
+const MAX = { visitor: PUBLIC ? 150 : 20, all: PUBLIC ? 500 : 100 };
 /** The text that was agreed to, with the time limit it named. */
 const AGREED = KEEP_DAYS ? `${TERMS}/${KEEP_DAYS}d` : TERMS;
 

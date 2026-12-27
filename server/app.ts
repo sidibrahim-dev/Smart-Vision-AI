@@ -36,7 +36,8 @@ app.use('*', async (c, next) => {
 });
 
 /** Requests of the last minute: a share for each visitor, a limit for all together, and a lower one that protects the AI quota. */
-const PER_VISITOR = 15, ALL_AI = 30, ALL = 300, AI = /^\/api\/(chat|prescription|eyes|speak|examiner)$/;
+// On a host many phones of one mobile network share an address, so a visitor's share is larger there.
+const PER_VISITOR = PUBLIC ? 60 : 15, ALL_AI = 30, ALL = 300, AI = /^\/api\/(chat|prescription|eyes|speak|examiner)$/;
 let hits: { t: number; who: string; ai: boolean }[] = [], today = { day: '', n: 0 };
 /** Behind a proxy (TRUST_PROXY=1) every visitor has the proxy's address, so the one it wrote down itself is used. */
 const visitor = (c: any) => visitorOf((process.env.TRUST_PROXY === '1' && c.req.header('x-forwarded-for')?.split(',').at(-1)?.trim()) || (() => { try { return getConnInfo(c).remote.address; } catch { return ''; } })() || 'unknown');
@@ -72,7 +73,7 @@ app.get('/api/status', (c) => c.json({ ai: aiReady(), accounts: open(c), hosted:
 const { user, open } = accounts(app, records, visitor);
 
 /** Checks saved in the last hour, by visitor. A check takes 20 minutes, so real people never meet these limits; without them one program could fill the disk. */
-let saved: { t: number; who: string }[] = []; const PER_DAY = 6, PER_HOUR = 20;
+let saved: { t: number; who: string }[] = []; const PER_DAY = 6, PER_HOUR = PUBLIC ? 100 : 20;
 
 /** Saves the check in the account of this browser, with the agreement given before the camera was turned on. The answer holds only the word with which the person can take it back; nothing can be read here. */
 app.post('/api/keep', bodyLimit({ maxSize: 14 * 1024 * 1024 }), async (c) => {
