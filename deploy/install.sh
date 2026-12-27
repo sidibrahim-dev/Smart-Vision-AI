@@ -57,10 +57,10 @@ fi
 # https. A self-made certificate first, so that nginx can start and answer the certificate authority.
 install -d -m 700 "$TLS"; install -d /var/www/certbot
 [ -e "$TLS/fullchain.pem" ] || openssl req -x509 -newkey rsa:2048 -nodes -days 30 -subj "/CN=$SITE" -addext "subjectAltName=DNS:$SITE,DNS:www.$SITE" -keyout "$TLS/privkey.pem" -out "$TLS/fullchain.pem" 2>/dev/null
-sed "s/SITE_NAME/$SITE/g" "$APP/deploy/nginx.conf" > /etc/nginx/conf.d/smart-vision.conf; rm -f /etc/nginx/sites-enabled/default
+bash "$APP/deploy/names.sh" "$APP" > /etc/nginx/conf.d/smart-vision.conf; rm -f /etc/nginx/sites-enabled/default
 nginx -t; systemctl enable nginx; systemctl reload-or-restart nginx
 if [ -z "${TEST_CERT:-}" ]; then
-  NAMES=(-d "$SITE"); if getent ahostsv4 "www.$SITE" >/dev/null; then NAMES+=(-d "www.$SITE"); fi
+  NAMES=(); for n in $(grep -oP '^HOSTS=\K.*' "$ENVF" | tr , " "); do NAMES+=(-d "$n"); if getent ahostsv4 "www.$n" >/dev/null; then NAMES+=(-d "www.$n"); fi; done
   if certbot certonly --webroot -w /var/www/certbot "${NAMES[@]}" --cert-name smart-vision --expand --keep-until-expiring --non-interactive --agree-tos --register-unsafely-without-email --deploy-hook "systemctl reload nginx"; then
     ln -sfn /etc/letsencrypt/live/smart-vision/fullchain.pem "$TLS/fullchain.pem"; ln -sfn /etc/letsencrypt/live/smart-vision/privkey.pem "$TLS/privkey.pem"; nginx -t; systemctl reload nginx
   else echo "NO CERTIFICATE YET. Does $SITE point to this computer? Then run the installer again."; exit 1; fi

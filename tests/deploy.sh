@@ -45,4 +45,12 @@ cp -r /tmp/in/smart-vision-ai /tmp/broken/; echo 'throw 1' > /tmp/broken/smart-v
 ok "a broken package is undone, the site stays" '! up /tmp/broken && [ -f /opt/smart-vision/marker ] && me 1 | grep Premier'
 TEST_CERT=1 bash /tmp/in/smart-vision-ai/deploy/install.sh </dev/null >/tmp/again 2>&1 || bad=1
 ok "installing again keeps data and password" 'bash /opt/smart-vision/deploy/health.sh && me 1 | grep Premier'
+
+# A new name: refused while it points nowhere, then taken over with the old one leading to it, also after another installation
+N=new-vision.example; C+=(--resolve "$N:443:127.0.0.1" --resolve "www.$N:443:127.0.0.1" --resolve "$N:80:127.0.0.1"); to() { "${C[@]}" -o /dev/null -w '%{redirect_url}' "$1"; }
+ok "a name that points nowhere changes nothing" '! bash /opt/smart-vision/deploy/domain.sh nowhere.invalid && [ "$(code https://$S/)" = 200 ]'
+named() { [ "$(code https://$N/)" = 200 ] && [ "$(to https://$S/x)" = "https://$N/x" ] && [ "$(to https://www.$N/x)" = "https://$N/x" ] && [ "$(to http://$N/x)" = "https://$N/x" ] && [ "$(code https://other.example/)" = 000 ]; }
+TEST_CERT=1 bash /opt/smart-vision/deploy/domain.sh $N || bad=1; ok "the new name is the site, the old one leads to it" named
+ok "data and private settings stay" '"${C[@]}" -H "cookie: $(awk "/HttpOnly/{print \$6\"=\"\$7}" /tmp/c1 | paste -sd";")" https://$N/api/account | grep Premier && [ "$(stat -c "%a %U" /etc/smart-vision/env)" = "600 smartvision" ]'
+TEST_CERT=1 bash /tmp/in/smart-vision-ai/deploy/install.sh </dev/null >/tmp/again 2>&1 || bad=1; ok "installing again keeps both names" named
 free -m | head -2; [ $bad = 0 ] && echo "ALL PASSED" || { journalctl -u smart-vision -n 40 --no-pager; tail -20 /tmp/again; exit 1; }
