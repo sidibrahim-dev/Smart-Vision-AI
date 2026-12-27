@@ -4,6 +4,7 @@ import { FileText, GitCompareArrows, MessageCircle, ScanFace, UserRound } from '
 import { useI18n } from './i18n';
 import { refreshIfOld } from './lib/fresh';
 import { Crash } from './components/Crash';
+import { Developer } from './components/Developer';
 import { Logo, Mark } from './components/Logo';
 
 import Exam from './pages/Exam';
@@ -12,11 +13,11 @@ const Compare = lazy(() => import('./pages/Compare'));
 const Account = lazy(() => import('./pages/Account'));
 const Assistant = lazy(() => import('./pages/Assistant'));
 
-/** `hosted`: on a public address. `contact`, `days`: whom to ask for a deletion, and after how long everything is deleted by itself. */
-export interface Site { ai: boolean; accounts: boolean; hosted: boolean; contact: string; days: number }
-const NONE: Site = { ai: false, accounts: false, hosted: false, contact: '', days: 0 };
+/** `hosted`: on a public address. `days`: after how long everything is deleted by itself (0: never). */
+export interface Site { ai: boolean; accounts: boolean; hosted: boolean; days: number }
+const NONE: Site = { ai: false, accounts: false, hosted: false, days: 0 };
 let status: Promise<Site> | undefined;
-const ask = () => (status ??= fetch('/api/status').then((r) => r.json()).then((j) => ({ ai: !!j.ai, accounts: !!j.accounts, hosted: !!j.hosted, contact: String(j.contact ?? ''), days: Number(j.days) || 0 })).catch(() => NONE));
+const ask = () => (status ??= fetch('/api/status').then((r) => r.json()).then((j) => ({ ai: !!j.ai, accounts: !!j.accounts, hosted: !!j.hosted, days: Number(j.days) || 0 })).catch(() => NONE));
 /** null until the server has answered. */
 export function useAi() {
   const [on, set] = useState<boolean | null>(null);
@@ -80,6 +81,7 @@ export function App() {
       </main>
       <footer className="print:hidden border-t border-line mt-16 pb-24 lg:pb-0">
         <div className="mx-auto max-w-6xl px-4 py-6 flex flex-wrap gap-x-6 gap-y-2 justify-between text-sm text-muted">
+          <div className="w-full"><Developer className="btn-line max-sm:w-full" /></div>
           <div className="flex items-center gap-3"><Mark className="w-9 shrink-0" /><p>{t.common.notMedical}</p></div><p className="font-medium text-gold-ink" data-testid="by">{t.common.by}</p>
         </div>
       </footer>
