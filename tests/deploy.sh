@@ -18,7 +18,7 @@ ok "no secret file is served" '! "${C[@]}" --path-as-is https://$S/../etc/smart-
 ok "site and panel listen on this computer only" '! ss -Hltn | grep -E ":(5180|5182) " | grep -vE "127\.0\.0\.1|\[::1\]"'
 ok "the panel answers behind the tunnel only" '[ "$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:5182/)" = 200 ] && [ "$(code https://$S/api/people)" != 200 ]'
 ok "firewall on" 'ufw status | grep "Status: active" && ! ufw status | grep -E "518[0-9]"'
-ok "no password over ssh" 'sshd -T | grep -x "passwordauthentication no"'
+ok "no password over ssh" 'install -d /run/sshd; sshd -T | grep -x "passwordauthentication no"'
 ok "settings are private" '[ "$(stat -c "%a %U" /etc/smart-vision/env)" = "600 smartvision" ]'
 ok "starts again with the computer" 'systemctl is-enabled smart-vision nginx'
 

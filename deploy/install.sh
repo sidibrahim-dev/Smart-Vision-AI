@@ -51,7 +51,7 @@ ufw allow OpenSSH; ufw allow 80/tcp; ufw allow 443/tcp; ufw --force enable
 # Passwords are no way into the computer, once somebody has a key.
 if [ -s /root/.ssh/authorized_keys ] || { [ -n "${SUDO_USER:-}" ] && [ -s "$(getent passwd "$SUDO_USER" | cut -d: -f6)/.ssh/authorized_keys" ]; }; then
   printf 'PasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitRootLogin prohibit-password\n' > /etc/ssh/sshd_config.d/00-smart-vision.conf
-  sshd -t && systemctl reload ssh
+  install -d -m 755 /run/sshd; sshd -t && { systemctl try-reload-or-restart ssh || true; }
 fi
 
 # https. A self-made certificate first, so that nginx can start and answer the certificate authority.
