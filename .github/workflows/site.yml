@@ -10,15 +10,19 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm ci --prefix admin --ignore-scripts
       - run: npm run build:all
       - run: npm test
       - run: npm run pack
-      - run: sudo CI=true bash tests/deploy.sh
+      - name: Install on this Ubuntu and test it
+        run: |
+          sudo CI=true bash tests/deploy.sh 2>&1 | tee /tmp/log || true
+          grep -E '^(PASS|FAIL)' /tmp/log | sed -z 's/\n/%0A/g; s/^/::notice title=results::/'; echo
+          grep -qx 'ALL PASSED' /tmp/log || { tail -45 /tmp/log | cut -c1-200 | sed -z 's/\n/%0A/g; s/^/::error title=log::/'; echo; exit 1; }
       - name: Publish
         if: github.ref == 'refs/heads/main'
         env: { GH_TOKEN: '${{ github.token }}' }
