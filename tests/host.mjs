@@ -1,4 +1,4 @@
-// The site as on a rented computer: the finished PACKAGE alone, unpacked outside the project, behind an https server like deploy/Caddyfile.
+// The site as on a rented computer: the finished PACKAGE alone, unpacked outside the project, behind an https server like deploy/nginx.conf.
 // Attacks first, then a phone-sized Edge through https. Usage: node tests/host.mjs [camera.mjpeg]
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';

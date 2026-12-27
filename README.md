@@ -72,7 +72,7 @@ server/     Node server: API, accounts, consent, encrypted database, panel, Gemi
 scripts/    set-up and start tools
 public/     icons, recorded voice, face model, licence texts
 tests/      logic, security and browser tests, with synthetic samples
-deploy/     hosting files (Ubuntu, systemd, Caddy), not yet tried on a real server
+deploy/     hosting files (Ubuntu, systemd, Nginx), installed on a clean Ubuntu 24.04 by GitHub Actions at every change
 docs/       documentation
 ```
 

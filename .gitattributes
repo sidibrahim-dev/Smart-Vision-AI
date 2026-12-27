@@ -6,3 +6,4 @@
 docs/licenses/** -text
 public/licenses/** -text
 deploy/** text eol=lf
+*.sh text eol=lf

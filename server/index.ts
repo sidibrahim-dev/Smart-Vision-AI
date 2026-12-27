@@ -43,7 +43,7 @@ async function servePanel() {
 }
 
 if (PUBLIC) {
-  // On a rented computer: only this computer itself may connect, that is the https server in front (deploy/Caddyfile) and the owner's own tunnel to the panel.
+  // On a rented computer: only this computer itself may connect, that is the https server in front (deploy/nginx.conf) and the owner's own tunnel to the panel.
   const lacking = missing({ records: !!records, password: !!records?.hasPassword() });
   if (lacking.length) { console.error(`The hosted site does not start. Missing:\n${lacking.map((x) => `  - ${x}`).join('\n')}`); process.exit(1); }
   const daily = () => { try { const n = records!.tidy(KEEP_DAYS); if (n) records!.note('tidy'); if (records!.backup(BACKUP_DAYS)) records!.note('backup'); } catch (e) { console.error('daily work:', (e as Error).message); records!.note('backup-failed'); } };

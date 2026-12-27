@@ -13,7 +13,7 @@ const LIBS = ['hono', '@hono/node-server', 'nodemailer'];
 for (const f of [...LIST, ...LIBS.map((l) => `node_modules/${l}`)]) cpSync(f, join(to, f), { recursive: true });
 writeFileSync(join(to, 'package.json'), JSON.stringify({ name, version: pkg.version, private: true, type: 'module', engines: { node: '>=22.18 <23' }, dependencies: Object.fromEntries(LIBS.map((l) => [l, JSON.parse(readFileSync(`node_modules/${l}/package.json`, 'utf8')).version])) }, null, 2));
 // Shell files must have Linux line ends.
-for (const f of ['install.sh', 'Caddyfile', 'smart-vision.service']) { const p = join(to, 'deploy', f); writeFileSync(p, readFileSync(p, 'utf8').replace(/\r\n/g, '\n')); }
+for (const f of readdirSync(join(to, 'deploy'))) { const p = join(to, 'deploy', f); writeFileSync(p, readFileSync(p, 'utf8').replace(/\r\n/g, '\n')); }
 // A last look: no secret of this computer and no private kind of file may be inside.
 const secrets = (existsSync('.env') ? readFileSync('.env', 'utf8') : '').split(/\r?\n/).filter((x) => !x.startsWith('#') && /(KEY|TOKEN|PASS)\w*=.{10,}/.test(x)).map((x) => x.slice(x.indexOf('=') + 1).trim());
 const files = readdirSync(to, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => join(e.parentPath, e.name)), wrong = files.filter((f) => /(^|[\\/])(\.env|.*\.(db|pem|key|bak|log|zip|bat))$/i.test(f) || secrets.some((s) => readFileSync(f).includes(s)));

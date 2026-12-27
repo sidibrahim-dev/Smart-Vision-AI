@@ -1,0 +1,27 @@
+# Every change on main: build, test, install on a clean Ubuntu 24.04, and only then publish the package that the server takes by itself.
+name: site
+on:
+  push: { branches: [main, hosting] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: site
+jobs:
+  site:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm ci --prefix admin --ignore-scripts
+      - run: npm run build:all
+      - run: npm test
+      - run: npm run pack
+      - run: sudo CI=true bash tests/deploy.sh
+      - name: Publish
+        if: github.ref == 'refs/heads/main'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          cd release && sha256sum smart-vision-ai.tar.gz > smart-vision-ai.tar.gz.sha256
+          gh release create "build-${{ github.run_number }}" smart-vision-ai.tar.gz smart-vision-ai.tar.gz.sha256 --target "$GITHUB_SHA" --title "Build ${{ github.run_number }}" --notes "Tested package for the server."
