@@ -14,6 +14,8 @@ async function one([name, engine, userAgent, width, app]) {
   const phone = width < 700, c = await (engine === webkit ? safari : chrome).newContext({ userAgent, viewport: { width, height: phone ? 780 : 768 }, ...(phone ? { isMobile: true, hasTouch: true, deviceScaleFactor: 2 } : {}), ...(engine === chromium ? { permissions: ['camera'] } : {}) });
   const errors = [], failed = []; c.setDefaultTimeout(20000);
   await c.addInitScript(() => localStorage.setItem('sv.lang', '"ar"'));
+  // Some phones never answer the wish to keep the screen on; the check must go on all the same.
+  if (name === 'Android Facebook') await c.addInitScript(() => Object.defineProperty(navigator, 'wakeLock', { value: { request: () => new Promise(() => {}) } }));
   const watch = (p) => { p.on('pageerror', (e) => errors.push(e.message)); p.on('console', (m) => m.type() === 'error' && !/^INFO:/.test(m.text()) && errors.push(m.text())); p.on('response', (r) => r.status() >= 400 && failed.push(`${r.status()} ${new URL(r.url()).pathname}`)); return p; };
   const enter = async (p) => { await p.goto(S); await p.getByRole('button', { name: 'ابدأ الفحص الذكي الشامل' }).first().click(); const f = p.getByTestId('info'); await f.waitFor(); await p.waitForLoadState('networkidle'); return f; };
   try {
@@ -28,8 +30,8 @@ async function one([name, engine, userAgent, width, app]) {
     await go.click(); check(`${name}: without the sex nothing is sent`, (await wrong('sex')) && !sent.length); await f.locator('label', { hasText: 'ذكر' }).first().click();
     await go.click(); check(`${name}: without the agreement nothing is sent`, (await p.getByText('لا تعمل الكاميرا ولا يُحفظ شيء دون موافقتك.').count()) === 1 && !sent.length);
     await put('name', 'اختبار تجريبي'); await f.locator('label', { hasText: 'أوافق على تصوير' }).click();
-    const [r] = await Promise.all([p.waitForResponse((x) => x.url().endsWith('/api/account/start')), go.click()]); check(`${name}: complete form: the server accepts it`, r.status() === 200, r.status());
-    if (engine === chromium) { await p.locator('[role=progressbar]').waitFor({ timeout: 45000 }); check(`${name}: the camera opens (stand-in picture)`, await p.evaluate(() => document.querySelector('video').videoWidth > 0)); }
+    const goes = p.waitForRequest(/\/voice\/ar\/sRight/, { timeout: 60000 }).then(() => true, () => false); const [r] = await Promise.all([p.waitForResponse((x) => x.url().endsWith('/api/account/start')), go.click()]); check(`${name}: complete form: the server accepts it`, r.status() === 200, r.status());
+    if (engine === chromium) { await p.locator('[role=progressbar]').waitFor({ timeout: 45000 }); check(`${name}: the camera opens (stand-in picture)`, await p.evaluate(() => document.querySelector('video').videoWidth > 0)); if (app) check(`${name}: the check goes on after the welcome, also when the phone does not answer about the screen`, await goes); }
     else { const alert = p.locator('main [role=alert]').first(), run = p.locator('[role=progressbar]'); await alert.or(run).first().waitFor({ timeout: 45000 }); check(`${name}: this test engine has no camera; the page says so and the button stays usable`, (await run.count()) > 0 || (await go.isEnabled()), (await alert.innerText().catch(() => 'running')).slice(0, 110)); }
     const gone = await p.evaluate(() => fetch('/api/account/delete', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"what":"account"}' }).then((x) => x.status)); check(`${name}: the test account is deleted`, gone === 200, gone);
     await p.close();

@@ -161,7 +161,8 @@ function Guide() {
       untrack = stopTracking; setReady(true);
     } catch (x) { if (import.meta.env.DEV) console.error(x); if (!off.aborted) fail('model'); return; }
     // Keeps a phone's screen on while the person follows the voice.
-    lock = await (navigator as { wakeLock?: { request(t: 'screen'): Promise<{ release(): Promise<void> }> } }).wakeLock?.request('screen').catch(() => undefined);
+    // Not waited for: in some apps' browsers the answer never comes, and the check would stand still after the welcome.
+    try { void (navigator as { wakeLock?: { request(t: 'screen'): Promise<{ release(): Promise<void> }> } }).wakeLock?.request('screen').then((l) => { if (off.aborted) void l.release().catch(() => {}); else lock = l; }, () => {}); } catch { /* the screen may go dark */ }
 
     /** Waits for a button: do the step again, or leave it. */
     const ask = async (question: LineId): Promise<'repeat' | 'skip'> => {
