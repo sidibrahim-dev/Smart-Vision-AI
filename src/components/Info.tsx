@@ -1,6 +1,7 @@
 import { useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { ShieldCheck } from 'lucide-react';
 import { useSite } from '../App';
+import { DeveloperNumber } from './Developer';
 import { useI18n } from '../i18n';
 import { Refused, refresh, send, type Account } from '../lib/account';
 import { EMPTY, readPerson, type Draft, type Field, type Person } from '../lib/person';
@@ -38,7 +39,7 @@ export function Info({ me, error, onReady, unlock }: { me: Account | null; error
           <div className="mt-1.5 grid grid-cols-2 gap-3">{(['m', 'f'] as const).map((s) => <label key={s} className={`flex items-center gap-3 min-h-13 rounded-lg border px-4 cursor-pointer text-lg has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-gold-ink ${v.sex === s ? 'border-navy bg-mist text-navy font-medium' : bad.includes('sex') ? 'border-red-700' : 'border-line hover:border-navy'}`}>
             <input type="radio" name="sex" value={s} checked={v.sex === s} onChange={() => setV({ ...v, sex: s })} className="size-5 accent-navy" />{k.sexes[s]}</label>)}</div>{wrong('sex')}</fieldset>
       </div>
-      <label className={`mt-6 flex items-start gap-3 cursor-pointer rounded-xl border p-4 text-navy ${tried && !yes ? 'border-red-700' : 'border-line bg-mist'}`}><input type="checkbox" name="agree" data-testid="agree" checked={yes} onChange={(x) => setYes(x.target.checked)} aria-invalid={tried && !yes} className="mt-1 size-6 shrink-0 accent-navy" /><span>{k.agree}</span></label>
+      <div className={`mt-6 rounded-xl border px-4 pt-4 pb-1 text-navy ${tried && !yes ? 'border-red-700' : 'border-line bg-mist'}`}><label className="flex items-start gap-3 cursor-pointer"><input type="checkbox" name="agree" data-testid="agree" checked={yes} onChange={(x) => setYes(x.target.checked)} aria-invalid={tried && !yes} className="mt-1 size-6 shrink-0 accent-navy" /><span className="pt-0.5">{k.agree}</span></label><div className="ps-9"><DeveloperNumber /></div></div>
       {tried && !yes && <p role="alert" className="mt-1 text-sm text-red-700">{k.mustAgree}</p>}
       <details className="mt-3 text-sm text-muted" data-testid="privacy"><summary className="link inline-flex min-h-11 cursor-pointer items-center">{k.privacy}</summary><ul className="mt-1 list-disc space-y-1 ps-5">{[...k.policy, ...(site?.days ? [k.after] : [])].map((x) => <li key={x}>{x}</li>)}</ul></details>
       {err && <p role="alert" className="mt-4 text-red-700">{err}</p>}
